@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shocktube"
+version = "1.0.0"
+dependencies = ["cantera>=2.4.0", "numpy>=1.15.4", "scipy>=1.4.1"]
+requires-python = ">=3.8"
+description = "Python-implementation of the classic 1D shock tube, solving the conservation equations over incident and reflected shocks, with thermodynamic properties handled by Cantera."
+readme = "README.md"
+authors = [{name = "Lisa Zander", email = "lisa.zander@tu-berlin.de"}]
+
+[project.optional-dependencies]
+examples = ["matplotlib>=3.0"]
