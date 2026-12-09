@@ -109,3 +109,5 @@ plt.plot(Ms_argon, tt_argon_6m)
 plt.xlabel('Ms')
 plt.ylabel('available test time/ms')
 plt.legend(['air, 6m driven section', 'air, 4m driven section', 'argon, 6m driven section',])
+
+plt.show()

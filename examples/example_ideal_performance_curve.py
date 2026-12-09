@@ -28,12 +28,12 @@ import matplotlib.pyplot as plt
 import cantera as ct
 from shocktube import shocktube
 
-
 #%% Parameters
 
 # considered test pressure
 P5 = 35e5 # 35bar
 
+# Fictitious reference: 
 # performance curve determined experimentally for helium driver  and air test 
 # gas at 293.15K
 pc = lambda Ms: 0.9*Ms**4
@@ -42,11 +42,12 @@ pc = lambda Ms: 0.9*Ms**4
 
 # define the test gas
 # set the gas state to the initial test gas state
-gas = ct.Solution('gri30.yaml')
+gas = ct.Solution('gri30.yaml') # gri30.yaml comes with cantera
 gas.TPX = 293.15, ct.one_atm, 'O2:21,N2:79'
 
 # define the driver gas from cti/yaml-file
-driver = ct.Solution('helium.yaml')
+species = ct.Species.list_from_file("nasa_gas.yaml") # nasa_gas.yaml comes with cantera
+driver = ct.Solution(thermo='ideal-gas', species = species ) 
 driver.TPX = 293.15, 1*ct.one_atm, 'He:1' # pressure does not matter here
 # ALTERNATIVELY:
 # driver = {'T':293.15, 'heat capacity ratio':1.6666666666666665, 'molar mass':  4.0026}
@@ -71,3 +72,5 @@ plt.plot(Ms, pc(np.array(Ms)))
 plt.xlabel('Ms')
 plt.ylabel('P4/P1')
 plt.legend(['ideal', 'measurement'])  
+
+plt.show()
