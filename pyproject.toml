@@ -13,3 +13,4 @@ authors = [{name = "Lisa Zander", email = "lisa.zander@tu-berlin.de"}]
 
 [project.optional-dependencies]
 examples = ["matplotlib>=3.0"]
+tests = ["pandas"]
