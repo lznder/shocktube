@@ -1,7 +1,10 @@
+
+This code was originally published in the repository of the Technical University of Berlin [[1]](#1). The initial version can be found in commit [93b33cf](https://github.com/lznder/shocktube/commit/93b33cf1b0b51adbd2668152fe6be0fad0116c80).
+
+
 # Introduction and Scope
 
-
-This code is a python-implementation of the classic one-dimensional shock tube theory, namely the conservation equations over incident and reflected shock, developed within the PhD [^1]. Thermodynamic relations are integrated by using the package Cantera [^2]. This code is mainly designed for two tasks:
+This code is a python-implementation of the classic one-dimensional shock tube theory, namely the conservation equations over incident and reflected shock, developed within the PhD [[2]](#2). Thermodynamic relations are integrated by using the package Cantera [[3]](#3). This code is mainly designed for two tasks:
 
 1. **Planning a shock‑tube experiment:** Determine the pressures at the beginning of the experiment (`P1` and `P4`), that are required for a desired test condition behind the reflected shock (temperature `T5` and pressure `P5`).
 
@@ -21,7 +24,8 @@ This software uses the following open-source libraries:
 - Cantera
 - NumPy
 - SciPy
-- Matplotlib
+- Matplotlib (for examples)
+- Pandas (fors tests)
 
 The full license texts for these libraries are included in the `third_party_licenses/` directory.
 
@@ -29,7 +33,7 @@ The full license texts for these libraries are included in the `third_party_lice
 # Nomenclature and Background
 
 
-The terminology is chosen similar to [^3] and summarised in the following table:
+The terminology is chosen similar to [[4]](#4) and summarised in the following table:
 
 
 | Attribute | Meaning | Units |
@@ -53,12 +57,32 @@ The terminology is chosen similar to [^3] and summarised in the following table:
 | `drivenLength` | Length of the driven section of the shock tube (user‑settable) | m | 
 
 
-The conservation equations of mass, momentum and energy over incident and reflected shocks are solved. The solution approach and background is explained in the dissertation [^1]. 
+The conservation equations of mass, momentum and energy over incident and reflected shocks are solved. The solution approach and background is explained in the dissertation [[2]](#2). 
 
-The test time is calculated from the interaction of waves in the shock tube, taking the length of the driven section into account. The calculation of the test time is explained in [^4]. Please note that only the case in which the test time is terminated by the wave reflected from the interaction of the reflected shock and the contact surface is considered.
+The test time is calculated from the interaction of waves in the shock tube, taking the length of the driven section into account. The calculation of the test time is explained in [[5]](#5). Please note that only the case in which the test time is terminated by the wave reflected from the interaction of the reflected shock and the contact surface is considered.
 
 All of the attributes in the table above, except the `drivenLength`, are read-only. They are automatically updated when a calculation is performed. When `drivenLength` is updated, the `testtime` is recalculated.
 
+
+# Installation
+
+The easiest way to install `shocktube` is directly from GitHub:
+
+```bash
+python -m pip install git+https://github.com/lznder/shocktube
+```
+
+Or download/clone the repository and run the following in the root folder:
+
+```bash
+python -m pip install -e .
+```
+
+To install the dependencies required for running the examples and tests:
+
+```bash
+python -m pip install -e .[examples,tests]
+```
 
 # Usage Overview
 
@@ -154,14 +178,21 @@ A few use cases are presented in example python scripts:
 
 # References
 
-[^1]: Zander, L. Optimization of Combustible Mixtures for Shockless Explosion Combustion Based on Shock
-Tube Investigations, 2026.
+<a id="1">[1]</a> 
+Zander, L.: shocktube.py - Python-Implementation of the classic one-dimensional Shock Tube Theory. https://doi.org/10.14279/depositonce-26354.
 
-[^2]: Goodwin, D. G.; Speth, R. L.; Moffat, H. K.; Weber, B. W. Cantera: An Object-Oriented Software Toolkit for Chemical Kinetics, Thermodynamics, and Transport Processes, 2021. https://doi.org/10.5281/zenodo.4527812.
+<a id="1">[2]</a> 
+Zander, L.: Optimization of Combustible Mixtures for Shockless Explosion Combustion Based on Shock
+Tube Investigations, 2026. https://doi.org/10.14279/depositonce-26396.
 
-[^3]: Anderson, J. D. Modern Compressible Flow: With Historical Perspective, 3. ed., internat. ed.; McGraw-Hill: Boston u.a., 2003.
+<a id="1">[3]</a> 
+Goodwin, D. G.; Speth, R. L.; Moffat, H. K.; Weber, B. W. Cantera: An Object-Oriented Software Toolkit for Chemical Kinetics, Thermodynamics, and Transport Processes, 2021. https://doi.org/10.5281/zenodo.4527812.
 
-[^4]: Zander, L.; Vinkeloe, J.; Djordjevic, N. Ignition Delay and Chemical–Kinetic Modeling of Undiluted Mixtures in a High-Pressure Shock Tube: Nonideal Effects and Comparative Uncertainty Analysis. International Journal of Chemical Kinetics 2021, 53 (5), 611–637. https://doi.org/10.1002/kin.21469.
+<a id="1">[4]</a> 
+Anderson, J. D. Modern Compressible Flow: With Historical Perspective, 3. ed., internat. ed.; McGraw-Hill: Boston u.a., 2003.
+
+<a id="1">[5]</a> 
+Zander, L.; Vinkeloe, J.; Djordjevic, N. Ignition Delay and Chemical–Kinetic Modeling of Undiluted Mixtures in a High-Pressure Shock Tube: Nonideal Effects and Comparative Uncertainty Analysis. International Journal of Chemical Kinetics 2021, 53 (5), 611–637. https://doi.org/10.1002/kin.21469.
 
 
 
